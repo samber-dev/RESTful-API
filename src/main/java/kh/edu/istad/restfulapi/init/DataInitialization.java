@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class DataInitialization {
+public class    DataInitialization {
 
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
@@ -18,6 +18,7 @@ public class DataInitialization {
     @PostConstruct
     void init() {
 
+        // This is user
         if (userRepository.count() == 0) {
             User user1 = new User();
             user1.setFullName("koko");
@@ -35,6 +36,7 @@ public class DataInitialization {
             userRepository.save(user2);
         }
 
+        // This is category
         if (categoryRepository.count() == 0) {
             Category category1 = new Category();
             category1.setName("Laptops");

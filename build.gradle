@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.1.2'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -18,24 +18,44 @@ repositories {
     mavenCentral()
 }
 
+//dependencies {
+//    mapstructVersion = "1.6.3"
+//    mapstructLombokBindingVersion = "0.2.0"
+//    springdocVersion = "3.2.1
+//}
+
 dependencies {
-//    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+//    // Source: https://mvnrepository.com/artifact/org.mapstruct/mapstruct
+//    implementation("org.mapstruct:mapstruct:1.6.3")
+//    // Source: https://mvnrepository.com/artifact/org.mapstruct/mapstruct-processor
+//    implementation("org.mapstruct:mapstruct-processor:1.6.3")
+//    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok-mapstruct-binding
+//    implementation("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 //    compileOnly 'org.projectlombok:lombok'
 //    annotationProcessor 'org.projectlombok:lombok'
-//    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-//    testCompileOnly 'org.projectlombok:lombok'
-//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-//    testAnnotationProcessor 'org.projectlombok:lombok'
+
+    // Source: https://springdoc.org
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-scalar:3.2.1'
+    // Source: https://mvnrepository.com/artifact/org.mapstruct/mapstruct
+    compileOnly("org.mapstruct:mapstruct:1.6.3")
+    // Source: https://mvnrepository.com/artifact/org.mapstruct/mapstruct-processor
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok-mapstruct-binding
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
     runtimeOnly 'org.postgresql:postgresql'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    compileOnly 'org.projectlombok:lombok'
-    annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
+
 }
 
 tasks.named('test') {
