@@ -6,7 +6,7 @@ plugins {
 
 group = 'kh.edu.istad'
 version = '0.0.1-SNAPSHOT'
-description = 'RESTful-API'
+description = 'DB-M1-Ecommerce'
 
 java {
     toolchain {
@@ -34,6 +34,8 @@ dependencies {
 //    implementation("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 //    compileOnly 'org.projectlombok:lombok'
 //    annotationProcessor 'org.projectlombok:lombok'
+
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // Source: https://springdoc.org
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
